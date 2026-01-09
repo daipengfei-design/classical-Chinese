@@ -184,7 +184,7 @@ const Reader: React.FC = () => {
 
     const userMsg = chatInput;
     setChatInput('');
-    const newMessages = [...chatMessages, { role: 'user', content: userMsg }];
+    const newMessages: {role: 'user' | 'assistant', content: string}[] = [...chatMessages, { role: 'user', content: userMsg }];
     setChatMessages([...newMessages, { role: 'assistant', content: '' }]);
     setAiLoading(prev => ({ ...prev, chat: true }));
     

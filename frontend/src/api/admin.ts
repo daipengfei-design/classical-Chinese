@@ -10,6 +10,7 @@ export interface UserInfo {
   id: string;
   username: string;
   role: 'user' | 'admin' | 'editor' | 'operator';
+  status: 'active' | 'disabled';
   avatar?: string;
   created_at: string;
 }
@@ -37,6 +38,8 @@ const adminApi = {
     client.post('/admin/poems', data).then(res => res.data),
   updatePoem: (id: string, data: any) => 
     client.put(`/admin/poems/${id}`, data).then(res => res.data),
+  deletePoem: (id: string) => 
+    client.delete(`/admin/poems/${id}`).then(res => res.data),
   // 系统管理
   syncES: () => client.post('/admin/system/sync-es').then(res => res.data),
   clearCache: () => client.post('/admin/system/clear-cache').then(res => res.data),

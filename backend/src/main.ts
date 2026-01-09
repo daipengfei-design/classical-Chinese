@@ -17,7 +17,7 @@ async function bootstrap() {
   // 允许跨域 (方便前端开发)
   app.enableCors();
 
-  await app.listen(3000, '127.0.0.1');
+  await app.listen(3000, '0.0.0.0');
   console.log(`Application is running on: ${await app.getUrl()}`);
 }
 bootstrap();

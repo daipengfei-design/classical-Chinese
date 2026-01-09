@@ -438,12 +438,12 @@ const Home: React.FC = () => {
                 </div>
               ) : (
                 <div className="text-gray-700 leading-relaxed line-clamp-3">
-                  {((displayMode === 'simplified' && poem.paragraphs_s) ? poem.paragraphs_s : (Array.isArray(poem.paragraphs) ? poem.paragraphs : [])).slice(0, 3).map((p, i) => (
+                  {((displayMode === 'simplified' && poem.paragraphs_s) ? poem.paragraphs_s : (Array.isArray(poem.paragraphs) ? poem.paragraphs : [])).slice(0, 3).map((p: string, i: number) => (
                     <p key={i} className="mb-1">
                       {highlightText(
                         p, 
                         keyword,
-                        (displayMode === 'simplified' && poem.highlight?.paragraphs_s) ? poem.highlight.paragraphs_s[i] : poem.highlight?.paragraphs?.[i]
+                        (displayMode === 'simplified' && poem.highlight?.paragraphs_s) ? poem.highlight.paragraphs_s[i] : (poem.highlight?.paragraphs ? poem.highlight.paragraphs[i] : undefined)
                       )}
                     </p>
                   ))}

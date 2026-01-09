@@ -3,8 +3,11 @@ import apiClient from './client';
 export interface Poem {
   id: string;
   title: string;
+  title_s?: string;
   author: string;
+  author_s?: string;
   paragraphs: string[];
+  paragraphs_s?: string[];
   dynasty?: string;
   notes?: any;
   translation?: any;
@@ -12,6 +15,12 @@ export interface Poem {
   audio_url?: string;
   tags?: string[];
   matchingLines?: string[]; // 飞花令匹配的行
+  highlight?: {
+    title?: string[];
+    author?: string[];
+    paragraphs?: string[];
+    paragraphs_s?: string[];
+  };
 }
 
 export interface SearchResult {
