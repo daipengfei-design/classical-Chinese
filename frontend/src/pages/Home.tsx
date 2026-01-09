@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { searchPoems, Poem } from '../api/poetry';
+import { searchPoems, Poem, getSearchSuggestions } from '../api/poetry';
 import { useAuth } from '../context/AuthContext';
 import { useDisplay } from '../context/DisplayContext';
 
@@ -80,8 +80,7 @@ const Home: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3000/poetry/suggest?keyword=${encodeURIComponent(query)}`);
-      const data = await response.json();
+      const data = await getSearchSuggestions(query);
       setSuggestions(data);
     } catch (e) {
       console.error('Fetch suggestions error:', e);

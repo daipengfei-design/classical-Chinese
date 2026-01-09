@@ -10,6 +10,7 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - D:/CodeFile/Trae_International/Classical-Chinese/database:/docker-entrypoint-initdb.d
     networks:
       - cc-network
     healthcheck:

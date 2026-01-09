@@ -1,9 +1,9 @@
 -- Migration: 001_init
 -- Description: Initialize authors and poems tables
 
-CREATE DATABASE IF NOT EXISTS chinese_poetry DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS classical_chinese DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-USE chinese_poetry;
+USE classical_chinese;
 
 CREATE TABLE IF NOT EXISTS authors (
     id VARCHAR(100) PRIMARY KEY,

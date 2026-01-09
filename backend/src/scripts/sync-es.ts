@@ -29,6 +29,8 @@ async function bootstrap() {
 
     if (poems.length === 0) break;
 
+    console.log(`Processing batch of ${poems.length} poems... First poem: ${poems[0].title}`);
+
     const esDocs = poems.map(poem => {
          // 保持 paragraphs 为数组，ES 可以很好地处理数组字段
          let paragraphs: any = poem.paragraphs;

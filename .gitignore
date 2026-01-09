@@ -48,3 +48,7 @@ backend/server.log
 # chinese-poetry-master/ # If this is a submodule or external data, consider ignoring it if it's too large
 # 但是用户说提交项目，通常包含代码。chinese-poetry-master 看起来是原始数据，可能很大。
 # 考虑到这是学习/演示项目，通常只提交代码。
+
+# Local data and tools
+elasticsearch/
+ik-analyzer.zip

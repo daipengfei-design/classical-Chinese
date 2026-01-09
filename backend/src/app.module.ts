@@ -54,6 +54,7 @@ import { AdminModule } from './admin/admin.module';
         entities: [Author, Poem, User, Favorite, Note, AuditLog],
         synchronize: false, // 生产环境和已有数据库建议关闭 synchronize，改用 migrations
         logging: true,
+        charset: 'utf8mb4',
       }),
     }),
     PoetryModule,

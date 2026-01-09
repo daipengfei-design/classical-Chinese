@@ -54,3 +54,10 @@ export const getPoemById = async (id: string): Promise<Poem> => {
   const response = await apiClient.get(`/poetry/${id}`);
   return response.data;
 };
+
+export const getSearchSuggestions = async (keyword: string): Promise<any[]> => {
+  const response = await apiClient.get('/poetry/suggest', {
+    params: { keyword }
+  });
+  return response.data;
+};
