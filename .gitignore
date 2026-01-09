@@ -1,0 +1,50 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build artifacts
+dist/
+out/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Database related (if any local sqlite or dump)
+*.db
+*.sqlite
+dump.rdb
+backend/dump.rdb
+backend/server.log
+
+# Large data files or source data (optional, but usually recommended for Git)
+# chinese-poetry-master/ # If this is a submodule or external data, consider ignoring it if it's too large
+# 但是用户说提交项目，通常包含代码。chinese-poetry-master 看起来是原始数据，可能很大。
+# 考虑到这是学习/演示项目，通常只提交代码。
