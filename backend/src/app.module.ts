@@ -53,6 +53,7 @@ import { AdminModule } from './admin/admin.module';
         database: configService.get<string>('DB_DATABASE'),
         entities: [Author, Poem, User, Favorite, Note, AuditLog],
         synchronize: false, // 生产环境和已有数据库建议关闭 synchronize，改用 migrations
+        migrationsRun: true, // 启动时自动运行迁移
         logging: true,
         charset: 'utf8mb4',
       }),

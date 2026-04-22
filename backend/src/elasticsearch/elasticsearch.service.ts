@@ -28,8 +28,8 @@ export class ElasticsearchService implements OnModuleInit {
         index: this.indexName,
         body: {
           properties: {
-            translation: { type: 'text', analyzer: 'standard' },
-            appreciation: { type: 'text', analyzer: 'standard' },
+            translation: { type: 'text', analyzer: 'chinese_analyzer' },
+            appreciation: { type: 'text', analyzer: 'chinese_analyzer' },
             notes: { type: 'object' }
           }
         }
@@ -138,23 +138,23 @@ export class ElasticsearchService implements OnModuleInit {
             analysis: {
               analyzer: {
                 pinyin_analyzer: {
-                  type: 'standard',
+                  tokenizer: 'my_pinyin',
                 },
                 chinese_analyzer: {
-                  type: 'standard',
+                  tokenizer: 'ik_max_word',
                 },
               } as any,
-              // tokenizer: {
-              //   my_pinyin: {
-              //     type: 'pinyin',
-              //     keep_separate_first_letter: true,
-              //     keep_full_pinyin: true,
-              //     keep_original: true,
-              //     limit_first_letter_length: 16,
-              //     lowercase: true,
-              //     remove_duplicated_term: true,
-              //   } as any,
-              // },
+              tokenizer: {
+                my_pinyin: {
+                  type: 'pinyin',
+                  keep_separate_first_letter: true,
+                  keep_full_pinyin: true,
+                  keep_original: true,
+                  limit_first_letter_length: 16,
+                  lowercase: true,
+                  remove_duplicated_term: true,
+                } as any,
+              },
             },
           },
           mappings: {

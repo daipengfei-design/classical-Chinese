@@ -52,3 +52,11 @@ backend/server.log
 # Local data and tools
 elasticsearch/
 ik-analyzer.zip
+
+# Temporary archives
+*.tar
+*.tar.gz
+*.zip
+
+# Chinese poetry data (large dataset)
+chinese-poetry-master/

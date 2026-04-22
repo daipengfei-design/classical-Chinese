@@ -10,7 +10,7 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - D:/CodeFile/Trae_International/Classical-Chinese/database:/docker-entrypoint-initdb.d
+      - ./database:/docker-entrypoint-initdb.d
     networks:
       - cc-network
     healthcheck:
@@ -35,15 +35,17 @@ services:
 
   # Elasticsearch
   elasticsearch:
-    image: docker.1ms.run/elasticsearch:7.17.10
+    image: docker.1ms.run/elasticsearch:8.19.3
     container_name: cc-elasticsearch
     environment:
       - discovery.type=single-node
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
     ports:
       - "9201:9200"
     volumes:
       - es_data:/usr/share/elasticsearch/data
+      - ./elasticsearch/plugins:/usr/share/elasticsearch/plugins
     networks:
       - cc-network
     healthcheck:

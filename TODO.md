@@ -61,7 +61,10 @@
 - [x] 修复后端 `PoetryController` 搜索接口 500 错误 (修复了 JSON 字段搜索兼容性与 TS 编译错误)
 - [x] 修复 Vite 代理连接失败错误 (ECONNREFUSED)：统一后端与前端代理使用 `127.0.0.1` 解决 IPv6/IPv4 回环地址解析冲突
 - [x] 修复前端搜索建议 404 错误：统一使用 `apiClient` 并添加 `/api` 前缀
-- [x] 修复 Elasticsearch 启动错误：由于 IK 分词器缺失，暂时降级使用 `standard` 分词器并优化 Mapping 配置
+- [x] 修复 Elasticsearch 启动错误：已安装 IK 和 Pinyin 插件，并配置 Mapping 使用 ik_max_word 与 pinyin 分词器
+- [x] 容器化部署优化：升级 ES 至 8.19.3，挂载本地插件，配置自动数据库迁移
+- [x] 部署至远程云服务器：完成 SSH 连接、文件上传、Docker 容器化部署 (路径: /www/dk_project/wwwroot)
+- [ ] 修复 Docker Desktop 500 错误 (系统环境问题)
 
 ### 数据库性能优化 (已完成)
 - [x] 数据库性能优化：实施 BTREE 索引 (author, dynasty, type, pinyin)、FULLTEXT 索引 (ngram)、拼音字段长度优化、STORED 生成列优化。成功提升关键查询响应速度。
@@ -95,9 +98,12 @@
 
 ### 阶段七：部署与运维 (已完成)
 - [x] 代码版本控制：初始化 Git 仓库并成功推送至 GitHub
+- [x] 撰写项目部署说明文档：包含服务器手动部署与 Docker 专用部署文档
 - [x] 容器化部署：编写 Backend 与 Frontend Dockerfile
 - [x] 服务编排：编写 docker-compose.yml，集成 MySQL, Redis, Elasticsearch 基础镜像
 - [x] 国内镜像优化：统一使用 `https://1ms.run/` 镜像源解决拉取超时问题
+- [x] 数据库初始化：修复 Docker 环境下 MySQL 初始化失败问题，并补充杜甫、白居易等核心诗人数据
+- [x] 搜索性能调优：修复 MySQL 字符集导致的乱码问题，完成 ES 数据重同步
 - [x] 生产环境优化：后端支持 `0.0.0.0` 监听，前端 Nginx 配置反向代理与 SPA 路由
 - [x] 本地部署验证：通过 `docker compose up` 成功在本地启动全栈服务并验证可用性
 - [x] 数据库初始化：修复 MySQL 初始化脚本挂载失败问题，并实现一键初始化数据库结构与测试数据
